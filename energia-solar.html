@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia Solar - TSeven Soluções Financeiras</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a5fb4;
+            --primary-dark: #0d4a8c;
+            --secondary-color: #00b894;
+            --accent-color: #fd7e14;
+            --text-color: #333333;
+            --text-light: #666666;
+            --bg-color: #ffffff;
+            --bg-light: #f8f9fa;
+            --bg-card: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #62a0ea;
+            --primary-dark: #3584e4;
+            --secondary-color: #26a269;
+            --accent-color: #ff7800;
+            --text-color: #f5f5f5;
+            --text-light: #cccccc;
+            --bg-color: #121212;
+            --bg-light: #1e1e1e;
+            --bg-card: #1e1e1e;
+            --border-color: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-card);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-image {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 20px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Cabeçalho Categoria */
+        .category-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 50px;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+        }
+
+        .category-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .category-header p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-color);
+        }
+
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(26, 95, 180, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .product-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefits-list i {
+            color: var(--secondary-color);
+            font-size: 12px;
+        }
+
+        /* Contato */
+        .contact-section {
+            background-color: var(--bg-light);
+            padding: 60px 0;
+            border-radius: 20px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .contact-section p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .whatsapp-btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn-large:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            opacity: 0.9;
+        }
+
+        .back-button:hover {
+            gap: 12px;
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-light);
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .footer-column h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* WhatsApp Fixo */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        .whatsapp-text {
+            position: absolute;
+            right: 70px;
+            background-color: #25D366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .whatsapp-float:hover .whatsapp-text {
+            opacity: 1;
+            right: 75px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 992px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .footer-column {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .category-header h1 {
+                font-size: 32px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .logo-main {
+                font-size: 28px;
+            }
+        }
+
+        .mobile-menu-active nav ul {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-card);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-image">
+                    <div class="logo-icon">T7</div>
+                    <div class="logo-text">
+                        <!-- CORRIGIDO: TSeven -->
+                        <div class="logo-main">TSeven</div>
+                        <div class="logo-subtitle">SOLUÇÕES FINANCEIRAS</div>
+                    </div>
+                </div>
+            </a>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul>
+                    <!-- CORRIGIDO: index.html#products -->
+                    <li><a href="index.html#home">Início</a></li>
+                    <li><a href="index.html#products">Produtos</a></li>
+                    <li><a href="index.html#about">Sobre</a></li>
+                    <li><a href="index.html#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="category-header">
+        <div class="container">
+            <!-- CORRIGIDO: index.html#products -->
+            <a href="index.html#products" class="back-button">
+                <i class="fas fa-arrow-left"></i> Voltar para produtos
+            </a>
+            <h1><i class="fas fa-solar-panel"></i> Energia Solar</h1>
+            <p>Financiamento de painéis solares com condições especiais. Economize na conta de luz e preserve o meio ambiente</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Sistema Residencial</h3>
+                <p>Financiamento para instalação de painéis solares em residências, com parcelas que cabem no seu bolso.</p>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Economia de até 95% na conta</li>
+                    <li><i class="fas fa-check"></i> Payback de 3 a 5 anos</li>
+                    <li><i class="fas fa-check"></i> Vida útil de 25+ anos</li>
+                    <li><i class="fas fa-check"></i> Instalação profissional</li>
+                </ul>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <h3>Sistema Comercial</h3>
+                <p>Soluções de energia solar para empresas, comércios e indústrias, reduzindo custos operacionais.</p>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Redução de custos fixos</li>
+                    <li><i class="fas fa-check"></i> Retorno sobre investimento garantido</li>
+                    <li><i class="fas fa-check"></i> Linhas de crédito específicas</li>
+                    <li><i class="fas fa-check"></i> Projetos customizados</li>
+                </ul>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-tractor"></i>
+                </div>
+                <h3>Sistema Rural</h3>
+                <p>Energia solar para propriedades rurais, atendendo bombas de água, cercas elétricas e sistemas de irrigação.</p>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Independência energética</li>
+                    <li><i class="fas fa-check"></i> Funcionamento off-grid</li>
+                    <li><i class="fas fa-check"></i> Baixa manutenção</li>
+                    <li><i class="fas fa-check"></i> Linhas de crédito rural</li>
+                </ul>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h3>Aquecimento Solar</h3>
+                <p>Sistemas de aquecimento solar para água, proporcionando economia no chuveiro e torneiras.</p>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Economia de energia elétrica</li>
+                    <li><i class="fas fa-check"></i> Retorno rápido do investimento</li>
+                    <li><i class="fas fa-check"></i> Manutenção simples</li>
+                    <li><i class="fas fa-check"></i> Vida longa do sistema</li>
+                </ul>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-battery-full"></i>
+                </div>
+                <h3>Sistemas com Baterias</h3>
+                <p>Instalação de sistemas com armazenamento em baterias para garantir energia mesmo à noite ou em blecautes.</p>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Energia 24 horas</li>
+                    <li><i class="fas fa-check"></i> Independência total da rede</li>
+                    <li><i class="fas fa-check"></i> Backup para emergências</li>
+                    <li><i class="fas fa-check"></i> Tecnologia de ponta</li>
+                </ul>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Consórcio de Energia Solar</h3>
+                <p>Adquira seu sistema de energia solar através do consórcio, sem juros e com parcelas fixas.</p>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Sem juros</li>
+                    <li><i class="fas fa-check"></i> Parcelas fixas</li>
+                    <li><i class="fas fa-check"></i> Contemplação por lance</li>
+                    <li><i class="fas fa-check"></i> Todos os tipos de sistemas</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2>Interessado em energia solar?</h2>
+            <p>Entre em contato conosco pelo WhatsApp e receba uma proposta personalizada sem compromisso.</p>
+            <a href="https://wa.me/5592992886160?text=Olá! Gostaria de mais informações sobre financiamento de energia solar" class="whatsapp-btn-large" target="_blank">
+                <i class="fab fa-whatsapp"></i> Falar com especialista
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TSeven</h3>
+                    <p>Soluções financeiras completas para você e sua empresa. Atendimento personalizado em todo o Brasil desde 2003.</p>
+                    
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +55 (92) 99288-6160</p>
+                        <p><i class="fas fa-envelope"></i> contato@tseven.com.br</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Atendimento em todo território nacional</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Produtos</h3>
+                    <ul>
+                        <li><a href="veiculos.html">Financiamento de Veículos</a></li>
+                        <li><a href="imoveis.html">Financiamento Imobiliário</a></li>
+                        <li><a href="seguros.html">Seguros</a></li>
+                        <li><a href="consorcios.html">Consórcios</a></li>
+                        <li><a href="energia-solar.html">Energia Solar</a></li>
+                        <li><a href="medpass.html">Plano MedPass</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <!-- CORRIGIDO: index.html#products -->
+                        <li><a href="index.html#home">Início</a></li>
+                        <li><a href="index.html#products">Produtos</a></li>
+                        <li><a href="index.html#about">Sobre Nós</a></li>
+                        <li><a href="index.html#contact">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TSeven Soluções Financeiras. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5592992886160?text=Olá! Gostaria de mais informações sobre os produtos da TSeven" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <div class="whatsapp-text">Fale conosco!</div>
+    </a>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const header = document.querySelector('header');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            header.classList.toggle('mobile-menu-active');
+            
+            if (header.classList.contains('mobile-menu-active')) {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                header.classList.remove('mobile-menu-active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+    </script>
+</body>
+</html>
